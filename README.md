@@ -17,10 +17,27 @@ Steps Carried Out
 •	Handled categorical column using one-hot encoding (get dummies)
 4. Model Training
 Model	R² Score	RMSE
-Linear Regression	0.65 (train) / 0.62 (test)	70,061
-Random Forest	0.82 (test)	48,969
+Linear Regression	0.65 (train) / 0.63 (test)	70060.52
+Random Forest	0.82 (test)	48977.75
 5. Model Evaluation
-•	Mean Absolute Error (MAE): 31,633.99
-•	MAE as % of average house price: 15.29% — meaning predictions were off by about 15% on average
+•	Mean Absolute Error (MAE): 50670.74
+•	MAE as % of average house price: 24.5% — meaning predictions were off by about 24% on average
 •	Plotted Actual vs Predicted house values showing Random Forest closely tracking real values
-Key Finding Random Forest significantly outperformed Linear Regression, explaining 82% of the variation in house prices with an average prediction error of about 32 on a mean house value of 207.
+
+Key Finding: Random Forest significantly outperformed Linear Regression, explaining 82% of the variation in house prices with an average prediction error of about 32 on a mean house value of 207.
+
+A few things to keep in mind:
+
+Random Forest (your current results: Train R² 0.98, Test R² 0.82) is a powerful ensemble model that handles non-linear relationships well.
+
+Linear Regression assumes a straight-line relationship between features and target. R² scores may likely be lower if the data has non-linear patterns.
+
+The high gap between Train R² (0.98) and Test R² (0.82) in your Random Forest suggests some overfitting — Linear Regression might actually generalise better in some cases, but with lower overall accuracy.
+
+Note:
+
+Random Forest is clearly the better model for this dataset. It explains 82% of the variance vs Linear Regression's 63%.
+
+Linear Regression's RMSE and MAE are significantly higher, meaning its predictions are further off on average. The fact that Linear Regression's Train and Test R² are close (0.65 vs 0.63) shows it's consistent but weak — it's underfitting the data.
+
+Random Forest handles the non-linear relationships in this data much better.
